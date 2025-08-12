@@ -1,0 +1,39 @@
+{% extends "account/main.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 rounded-4">
+        <h2 class="mb-4 text-center fw-bold">Welcome</h2>
+        <form action="" method="POST">
+            {% csrf_token %}
+            {{ formset.management_form }}
+
+            {% for form in formset %}
+                <div class="row align-items-end g-2 mb-2">
+                    <div class="col">
+                        <label class="form-label mb-1 small">Product</label>
+                        {{ form.product|add_class:"form-control form-control-sm" }}
+                    </div>
+                    <div class="col">
+                        <label class="form-label mb-1 small">Status</label>
+                        {{ form.status|add_class:"form-control form-control-sm" }}
+                    </div>
+                    <div class="col-auto">
+                        <div class="form-check d-flex align-items-center mt-3">
+                            {{ form.DELETE|add_class:"form-check-input me-2" }}
+                            <label class="form-check-label small">Delete</label>
+                        </div>
+                    </div>                    
+                </div>
+            {% endfor %}
+
+            <div class="text-center mt-3">
+                <button type="submit" class="btn btn-primary btn-sm px-4">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}
